@@ -1,0 +1,144 @@
+:root { --ink: #2a2632; --paper: #fbf9f2; --red: #d9432f; --gold: #f0b63c; --night: #1d2748 }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: var(--night) }
+body { font: 500 20px/1.35 'Bricolage Grotesque Variable', sans-serif; color: var(--ink) }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; overflow: hidden; transform-origin: 0 0 }
+.scene { position: absolute; inset: 0; animation: fade .3s }
+@keyframes fade { from { opacity: 0 } }
+svg { display: block; width: 100%; overflow: visible }
+.fill { position: absolute; inset: 0; height: 100% }
+.scrawl { font-family: Gaegu; font-weight: 700; fill: var(--ink) }
+.tag { font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 700; fill: var(--ink) }
+.abs { position: absolute }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none }
+button:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px }
+.go { background: var(--red); color: #fff; font-weight: 700; font-size: 23px; padding: 13px 26px 14px; border-radius: 12px; border: 4px solid var(--ink); box-shadow: 0 5px 0 var(--ink); transition: transform .1s, box-shadow .1s }
+.go:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink) }
+.go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink) }
+.go.plain { background: var(--paper); color: var(--ink) }
+.mute { position: absolute; right: 20px; top: 16px; z-index: 9; font-size: 16px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: var(--paper); border: 3px solid var(--ink) }
+
+.bubble { position: absolute; background: var(--paper); border: 4px solid var(--ink); border-radius: 20px; padding: 16px 20px; font: 700 25px/1.12 Gaegu }
+.bubble::after { content: ''; position: absolute; left: 120px; bottom: -19px; width: 26px; height: 26px; background: var(--paper); border: solid var(--ink); border-width: 0 4px 4px 0; transform: rotate(45deg) skew(12deg, 12deg) }
+.sheet { position: absolute; background: var(--paper); box-shadow: 0 0 0 4px var(--ink), 9px 11px 0 #0003 }
+.blink { animation: blink 4.7s infinite; transform-box: fill-box; transform-origin: center }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.1) } }
+.new * { stroke-dasharray: 1; animation: draw .95s ease-out both }
+@keyframes draw { from { stroke-dashoffset: 1; fill-opacity: 0 } 60% { fill-opacity: 0 } to { stroke-dashoffset: 0; fill-opacity: 1 } }
+.new text { animation: none; stroke: none }
+#hand { position: absolute; width: 120px; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 3 }
+#hand.busy { opacity: 1; animation: scribble .34s infinite alternate ease-in-out }
+@keyframes scribble { 0% { transform: translate(-26px, 14px) } 40% { transform: translate(20px, -16px) } 70% { transform: translate(-10px, -8px) } 100% { transform: translate(28px, 18px) } }
+
+/* title */
+.title h1 { position: absolute; left: 60px; top: 130px; font: 700 158px/.8 Gaegu; color: var(--paper); filter: url(#pencil); letter-spacing: -.03em }
+.title p { position: absolute; left: 82px; top: 284px; width: 400px; font-size: 27px; line-height: 1.3; color: var(--ink); font-weight: 600 }
+
+/* interview */
+.ask { position: absolute; left: 872px; top: 78px; width: 372px }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px }
+.tabs button { font-size: 16px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 3px solid var(--ink); background: #93bba6 }
+.tabs .done { background: var(--paper) }
+.tabs .here { background: var(--gold) }
+.ask h2 { font-size: 27px; line-height: 1.15; margin-bottom: 14px; min-height: 62px; display: flex; align-items: flex-end }
+.say { display: block; width: 100%; text-align: left; background: var(--paper); border: 4px solid var(--ink); border-radius: 12px; padding: 11px 16px 12px; margin-bottom: 9px; font-weight: 600; transition: transform .1s }
+.say:hover { transform: translateX(-6px) }
+.say.on { background: var(--ink); color: var(--paper) }
+.say.skip { background: #c3d9cb; border-style: dashed }
+.say.skip.on { background: var(--ink); border-style: solid }
+.many .say { padding: 7px 14px 8px; margin-bottom: 7px }
+.ask .go { margin-top: 8px }
+
+/* poster */
+.poster h3 { text-align: center; font: 400 58px/1 'Abril Fatface'; letter-spacing: .04em; padding-top: 16px }
+.poster small { display: block; text-align: center; font: 700 17px/1.2 'Old Standard TT'; padding: 6px 14px 14px }
+.slap { animation: slap .35s cubic-bezier(.3, 1.6, .6, 1) both }
+@keyframes slap { from { transform: scale(1.5) rotate(7deg); opacity: 0 } to { transform: rotate(-2deg) } }
+
+/* lineup */
+.mini h3 { font-size: 34px; padding-top: 12px }
+.mini small { font-size: 14px; padding: 4px 8px 10px }
+.sus { position: absolute; top: 122px; width: 244px; height: 526px; padding: 0 }
+.sus svg { height: 470px; transition: transform .18s }
+.sus:hover svg { transform: translateY(-8px) }
+.sus.on::before { content: ''; position: absolute; inset: -122px -4px 18px; background: #fff3b8; mix-blend-mode: multiply; clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%) }
+.sus svg { position: relative }
+.sus b { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 2px 13px 4px; border-radius: 6px; white-space: nowrap; font-size: 18px }
+.bar { position: absolute; left: 40px; right: 40px; top: 654px; height: 130px; color: var(--paper); display: flex; align-items: center; gap: 28px }
+.bar p { flex: 1; font-size: 25px; line-height: 1.25 }
+.bar p b { display: block; font-size: 18px; color: var(--gold) }
+
+/* newspaper */
+.desk { background: #a85f35 }
+.news { position: absolute; left: 150px; top: 26px; width: 980px; height: 690px; background: #f3efe2; padding: 20px 38px; font: 400 23px/1.36 'Old Standard TT'; box-shadow: 0 0 0 3px var(--ink), 12px 14px 0 #0004; animation: spin .5s ease-out both }
+@keyframes spin { from { transform: rotate(-24deg) scale(.3); opacity: 0 } to { transform: rotate(-.7deg) } }
+.news .mast { font: 400 40px/1 'Abril Fatface'; text-align: center }
+.news .date { display: flex; justify-content: space-between; border: solid var(--ink); border-width: 3px 0 1px; padding: 3px 0; margin: 9px 0 14px; font-size: 16px }
+.news h2 { font: 400 58px/1.0 'Abril Fatface'; text-align: center; text-wrap: balance }
+.news h4 { font: 700 22px/1.2 'Old Standard TT'; text-align: center; margin: 10px 0 14px }
+.news .cols { display: grid; grid-template-columns: 236px 1fr 200px; gap: 24px }
+.news figure { font-size: 15px; line-height: 1.2 }
+.news figure > div { background: #dfe0d2; border: 3px solid var(--ink); height: 312px; overflow: hidden; margin-bottom: 6px; display: flex; justify-content: center }
+.news figure svg { height: 100% }
+.news .photo svg { height: 296px; margin-top: 10px }
+.news aside { border-left: 1px solid var(--ink); padding-left: 18px; font-size: 16px; line-height: 1.25 }
+.news aside b { display: block; margin-top: 12px; font-size: 17px }
+.news aside b:first-child { margin-top: 0 }
+.news .p1::first-letter { font: 400 54px/.8 'Abril Fatface'; float: left; margin: 5px 7px 0 0 }
+
+/* night */
+.thief { filter: brightness(.1); transform: translateX(-560px) scale(1); opacity: 0 }
+.beam { opacity: 0 }
+.thief.out { opacity: 1; transform: none; transition: transform 1.1s linear, opacity .2s }
+.lit .thief { filter: none }
+.lit .beam { opacity: .3 }
+.lit .bulb { fill: #fff6c9 }
+.thief.away { transform: translateX(960px); transition: transform .8s ease-in }
+.card { position: absolute; left: 60px; bottom: 54px; width: 560px; background: var(--paper); border: 4px solid var(--ink); border-radius: 16px; padding: 22px 26px; font-size: 24px; line-height: 1.3; font-weight: 600 }
+.card .go { margin-top: 16px }
+
+.card b { display: block; color: var(--red); margin-bottom: 6px }
+
+/* the mirror */
+.glass { width: 400px; height: 556px; border: 14px solid #7c4a2a; outline: 4px solid var(--ink); border-radius: 200px 200px 24px 24px; background: #cfe3e6; box-shadow: inset 0 0 0 4px var(--ink), 9px 11px 0 #0003; overflow: hidden; display: grid; place-items: center }
+.glass > div { width: 360px }
+.panel { position: absolute; left: 748px; top: 66px; width: 496px; background: var(--paper); border: 4px solid var(--ink); border-radius: 16px; padding: 20px 24px 22px }
+.panel h2 { font-size: 26px; line-height: 1.15 }
+.panel p { font-size: 18px; margin: 6px 0 12px }
+.panel .quote { font-weight: 700; margin: 0 0 10px }
+.panel .tabs { margin-bottom: 12px }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px }
+.row.four { grid-template-columns: repeat(4, 1fr); margin-bottom: 14px }
+#stage .pick { padding: 0; border: 3px solid var(--ink); border-radius: 10px; background: #cfe3e6; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 14px; line-height: 1.15; font-weight: 600 }
+.pick svg { height: 72px; margin: 4px 0; overflow: hidden }
+.four .pick svg { height: 100px }
+.pick span { width: 100%; background: var(--paper); padding: 4px 4px 5px; border-top: 3px solid var(--ink); flex: 1; display: grid; place-items: center }
+.pick:hover { background: #fff }
+#stage .pick.on { background: var(--gold) }
+.pick.on span { background: var(--ink); color: var(--paper) }
+.say-moss { font-size: 23px }
+.say-moss::after { display: none }
+div.sus:hover svg { transform: none }
+.sus.me b { background: var(--red) }
+
+/* the wall */
+.wall h2 { position: absolute; left: 62px; top: 40px; font: 700 84px/1 Gaegu; color: var(--paper); filter: url(#pencil) }
+.wall > p { position: absolute; left: 62px; top: 626px; width: 1100px; color: #fff; font-size: 21px; font-weight: 600 }
+.frame { top: 166px; width: 262px; padding: 8px 8px 14px; transition: top .15s }
+.frame:hover { top: 158px }
+.frame b { display: block; font: 700 30px/1 Gaegu }
+.frame small { font-size: 16px; font-weight: 600 }
+.old { position: absolute; left: 80px; top: 498px; width: 420px; display: flex; flex-wrap: wrap; gap: 8px }
+.old b { width: 100% }
+.old button { font-size: 17px; font-weight: 600; padding: 5px 12px 6px; border-radius: 8px; border: 3px solid var(--ink); background: var(--paper) }
+.old button:hover { background: var(--gold) }
+
+/* the end */
+.end { background: var(--gold) }
+.end h2 { font: 700 92px/.9 Gaegu; position: absolute; left: 70px; top: 64px; filter: url(#pencil) }
+.end .note { position: absolute; left: 74px; top: 178px; width: 440px; font-size: 24px; font-weight: 600 }
+.end .pair { position: absolute; top: 96px; width: 316px }
+.end .pair > div { height: 440px; border: 4px solid var(--ink); background: #93bba6; display: grid; place-items: center; overflow: hidden }
+.end .pair p { font: 700 29px/1.1 Gaegu; text-align: center; margin-top: 12px }
+@media (prefers-reduced-motion: reduce) { .scene, .slap, .news, .blink, #hand.busy { animation: none } .news { transform: rotate(-.7deg) } }
