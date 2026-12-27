@@ -15,7 +15,9 @@ import { play, toggle } from './sound.js'
 
 const stage = document.getElementById('stage')
 document.body.insertAdjacentHTML('afterbegin', PENCIL_DEFS)
-const fit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 800); stage.style.transform = `scale(${k}) translate(-50%, -50%)` }
+// Not innerWidth: on a phone it grows to take in the stage, which is still full size when this first runs.
+const { documentElement: page } = document
+const fit = () => { const k = Math.min(page.clientWidth / 1280, page.clientHeight / 800); stage.style.transform = `scale(${k}) translate(-50%, -50%)` }
 addEventListener('resize', fit); fit()
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches

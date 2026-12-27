@@ -2,6 +2,10 @@
 * { box-sizing: border-box; margin: 0 }
 html, body { height: 100%; overflow: hidden; background: var(--night) }
 body { font: 500 20px/1.35 'Bricolage Grotesque Variable', sans-serif; color: var(--ink) }
+/* Upright on a phone the stage is only a strip across the middle. */
+@media (max-width: 500px) and (orientation: portrait) and (pointer: coarse) {
+  body::after { content: 'Turn your phone sideways for a better look.'; position: absolute; inset: calc(50% + 31.25vw + 24px) 24px auto; text-align: center; text-wrap: balance; color: var(--paper) }
+}
 #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; overflow: hidden; transform-origin: 0 0 }
 .scene { position: absolute; inset: 0; animation: fade .3s }
 @keyframes fade { from { opacity: 0 } }

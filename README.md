@@ -23,7 +23,7 @@ You can't lose. If the wrong suspect goes to jail, the thief just steals somethi
 
 ## Play
 
-**[Play online](https://dills122.github.io/sketchy/)**, nothing to install. It remembers the cases you've closed, and you can go back to any of them. All you need is a mouse. The number keys and Enter work too.
+**[Play online](https://dills122.github.io/sketchy/)**, nothing to install. It remembers the cases you've closed, and you can go back to any of them. Use a mouse, or the number keys and Enter. It works on a phone too, turned sideways.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 22.12 or newer.
 
