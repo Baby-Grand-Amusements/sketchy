@@ -6,7 +6,7 @@
 
 <p align="center">You saw who did it.<br>Doug will draw exactly what you say.</p>
 
-<p align="center"><a href="https://dills122.github.io/sketchy/"><b>Play it in your browser</b></a></p>
+<p align="center"><a href="https://baby-grand-amusements.github.io/sketchy/"><b>Play it in your browser</b></a></p>
 
 A short comedy game about being a witness. You describe the thief to Doug, the police sketch artist. Doug has never met a figure of speech. Say the thief had a beehive, and there will be bees. Then the police arrest whoever looks most like the drawing.
 
@@ -23,7 +23,7 @@ You can't lose. If the wrong suspect goes to jail, the thief just steals somethi
 
 ## Play
 
-**[Play online](https://dills122.github.io/sketchy/)**, nothing to install. It remembers the cases you've closed, and you can go back to any of them. Use a mouse, or the number keys and Enter. It works on a phone too, turned sideways.
+**[Play online](https://baby-grand-amusements.github.io/sketchy/)**, nothing to install. It remembers the cases you've closed, and you can go back to any of them. Use a mouse, or the number keys and Enter. It works on a phone too, turned sideways.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 22.12 or newer.
 
